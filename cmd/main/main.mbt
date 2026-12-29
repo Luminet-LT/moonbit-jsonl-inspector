@@ -18,18 +18,27 @@ fn looks_like_json_object(line : String) -> Bool {
 }
 
 ///|
+/// Classify one input line as exactly one counter increment.
+fn stats_for_line(line : String) -> Stats {
+  if is_blank(line) {
+    { records: 0, blank_lines: 1, malformed_lines: 0, }
+  } else if looks_like_json_object(line) {
+    { records: 1, blank_lines: 0, malformed_lines: 0, }
+  } else {
+    { records: 0, blank_lines: 0, malformed_lines: 1, }
+  }
+}
+
+///|
 fn scan_lines(lines : Array[String]) -> Stats {
   let mut records = 0
   let mut blank_lines = 0
   let mut malformed_lines = 0
   for line in lines {
-    if is_blank(line) {
-      blank_lines += 1
-    } else if looks_like_json_object(line) {
-      records += 1
-    } else {
-      malformed_lines += 1
-    }
+    let item = stats_for_line(line)
+    records += item.records
+    blank_lines += item.blank_lines
+    malformed_lines += item.malformed_lines
   }
   { records, blank_lines, malformed_lines, }
 }
@@ -46,6 +55,14 @@ test "blank and malformed lines are counted" {
 test "empty input is valid" {
   let result = scan_lines([])
   assert_eq(result.records, 0)
+  assert_eq(result.blank_lines, 0)
+  assert_eq(result.malformed_lines, 0)
+}
+
+///|
+test "one line contributes to one bucket" {
+  let result = stats_for_line("  {id:3}  ")
+  assert_eq(result.records, 1)
   assert_eq(result.blank_lines, 0)
   assert_eq(result.malformed_lines, 0)
 }
