@@ -7,6 +7,12 @@ struct Stats {
 }
 
 ///|
+/// Return the number of input lines represented by these counters.
+fn total_lines(stats : Stats) -> Int32 {
+  stats.records + stats.blank_lines + stats.malformed_lines
+}
+
+///|
 fn is_blank(line : String) -> Bool {
   line.trim() == ""
 }
@@ -65,6 +71,13 @@ test "one line contributes to one bucket" {
   assert_eq(result.records, 1)
   assert_eq(result.blank_lines, 0)
   assert_eq(result.malformed_lines, 0)
+  assert_eq(total_lines(result), 1)
+}
+
+///|
+test "total lines preserves every category" {
+  let result = scan_lines(["{id:1}", "", "bad", "{id:2}"])
+  assert_eq(total_lines(result), 4)
 }
 
 ///|
