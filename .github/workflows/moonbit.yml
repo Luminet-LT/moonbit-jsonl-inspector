@@ -1,0 +1,24 @@
+name: MoonBit checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install MoonBit
+        shell: bash
+        run: |
+          curl --fail --silent --show-error https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Format, check, and test
+        shell: bash
+        run: |
+          moon fmt
+          moon check
+          moon test
+          moon run cmd/main
