@@ -31,6 +31,9 @@ Expected output:
 records=1 blank=1 malformed=1
 ```
 
+The sample data used by the executable is also available at
+[`examples/sample.jsonl`](examples/sample.jsonl).
+
 ## Project proposal
 
 See [PROJECT_PROPOSAL.md](PROJECT_PROPOSAL.md) for the one-page project
