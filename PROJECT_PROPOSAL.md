@@ -37,3 +37,7 @@ example output is `records=1 blank=1 malformed=1`.
 ## License
 
 MIT
+
+## Public repository
+
+<https://github.com/Luminet-LT/moonbit-jsonl-inspector>

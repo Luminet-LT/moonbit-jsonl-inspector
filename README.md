@@ -4,6 +4,8 @@ A small, dependency-free JSON Lines statistics tool for the MoonBit December
 open-source hackathon. The first milestone keeps the core classifier pure and
 portable so it can be reused by native and WebAssembly front ends.
 
+Public repository: <https://github.com/Luminet-LT/moonbit-jsonl-inspector>
+
 ## Features
 
 - Counts structurally valid JSON-object-shaped records from an array of lines.
